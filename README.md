@@ -77,7 +77,8 @@ termination (to reduce the *depth* of the search tree).
 ## Quickstart
 
 Mctx provides a low-level generic `search` function and high-level concrete
-policies: `muzero_policy` and `gumbel_muzero_policy`.
+policies: `muzero_policy`, `gumbel_muzero_policy` and
+`stochastic_muzero_policy`.
 
 The user needs to provide several learned components to specify the
 representation, dynamics and prediction used by [MuZero](https://deepmind.com/blog/article/muzero-mastering-go-chess-shogi-and-atari-without-rules).
@@ -92,6 +93,11 @@ a state `embedding`. The call should return a tuple `(recurrent_fn_output,
 new_embedding)` with a `RecurrentFnOutput` and the embedding of the next state.
 The `RecurrentFnOutput` contains the `reward` and `discount` for the transition,
 and `prior_logits` and `value` for the new state.
+
+For environments with chance events, `stochastic_muzero_policy` implements
+[Stochastic MuZero](https://openreview.net/forum?id=X6D9bAHhBQ1). Instead of a
+single `recurrent_fn`, it takes a `decision_recurrent_fn` and a
+`chance_recurrent_fn`.
 
 In [`examples/visualization_demo.py`](https://github.com/google-deepmind/mctx/blob/main/examples/visualization_demo.py), you can
 see calls to a policy:
